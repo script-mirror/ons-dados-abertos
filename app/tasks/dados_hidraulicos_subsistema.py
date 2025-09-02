@@ -1,4 +1,4 @@
-
+import sys
 import requests
 import pandas as pd
 import numpy as np
@@ -8,6 +8,11 @@ from middle.utils import setup_logger, Constants, get_auth_header # noqa: E402
 
 logger = setup_logger()
 constants = Constants()
+
+from pathlib import Path
+current_file = Path(__file__).resolve()
+project_root = current_file.parent.parent.parent
+sys.path.insert(0, str(project_root))
 
 class DadosHidraulicosPorSubsistema:
     
