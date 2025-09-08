@@ -195,7 +195,7 @@ if __name__ == '__main__':
     """try:
         logger.info("Starting script execution")
         dados: DadosHidraulicosPorSubsistema = DadosHidraulicosPorSubsistema()
-        for ano in range(2000,2025):
+        for ano in range(2000,2026):
             dados.run_workflow(year = ano)
         logger.info("Script execution completed successfully")
     except Exception as e:

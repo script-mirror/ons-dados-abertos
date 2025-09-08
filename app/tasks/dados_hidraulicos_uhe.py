@@ -52,6 +52,7 @@ class DadosHidraulicosPorReservatorio:
                 
                 logger.debug("Posting data to database")
                 df_data['data_referente'] = pd.to_datetime(df_data['data_referente']).dt.strftime('%Y-%m-%d')
+                df_data = df_data.dropna(subset=['cd_usina'])
                 df_data.replace({np.nan: None, np.inf: None, -np.inf: None}, inplace=True)
                 self.post_data_to_database(df_data)
                 logger.info("Data processing completed successfully for year: %s", year)
@@ -124,7 +125,7 @@ if __name__ == '__main__':
     """try:
         logger.info("Starting script execution")
         dados: DadosHidraulicosPorReservatorio = DadosHidraulicosPorReservatorio()
-        for ano in range(2000,2025):
+        for ano in range(2000,2026):
             dados.run_workflow(year = ano)
         logger.info("Script execution completed successfully")
     except Exception as e:
