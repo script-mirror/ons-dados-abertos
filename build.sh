@@ -1,3 +1,5 @@
+cp ~/.env .env
+
 source .env
 
 docker build --no-cache \
